@@ -9,8 +9,12 @@ public class Nomor2 {
 
         for (String token : tokens) {
 
-            if (token.equals("+") || token.equals("-") || 
+            if (token.equals("+") || token.equals("-") ||
                 token.equals("*") || token.equals("/")) {
+
+                if (stack.size() < 2) {
+                    throw new RuntimeException("Ekspresi RPN tidak valid");
+                }
 
                 int b = stack.pop();
                 int a = stack.pop();
@@ -25,8 +29,12 @@ public class Nomor2 {
                 stack.push(result);
 
             } else {
-                stack.push(Integer(token));
+                stack.push(Integer.parseInt(token));
             }
+        }
+
+        if (stack.size() != 1) {
+            throw new RuntimeException("Ekspresi RPN tidak valid");
         }
 
         return stack.pop();
@@ -41,8 +49,13 @@ public class Nomor2 {
 
         String[] tokens = line.split(" ");
 
-        int result = evaluate_rpn(tokens);
+        try {
+            int result = evaluate_rpn(tokens);
+            System.out.println("Hasil: " + result);
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
 
-        System.out.println("Hasil: " + result);
+        input.close();
     }
 }
